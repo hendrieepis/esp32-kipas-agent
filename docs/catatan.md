@@ -32,4 +32,4 @@
 - [RelayAman](https://github.com/hendrieepis/RelayAman)
 - [Dokumentasi DeepSeek](https://api-docs.deepseek.com/)
 
-Videonya: [episode 9 seri ESP32 + AI](https://youtu.be/5DdELb64Z7c). Ini lanjutan dari [episode 8, kipas yang memberi saran](https://hendrieepis.github.io/esp32-kipas-saran/).
+Videonya: [episode 9 seri ESP32 + AI](https://youtu.be/_LaVxBhE6ZA). Ini lanjutan dari [episode 8, kipas yang memberi saran](https://hendrieepis.github.io/esp32-kipas-saran/).

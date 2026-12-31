@@ -27,4 +27,4 @@ DEEPSEEK_API_KEY=... node uji/uji_kalimat.mjs        # tiap kalimat 5 kali
 DEEPSEEK_API_KEY=... node uji/uji_tugas.mjs          # tugas bertahap, kamar dan buku tiruan
 ```
 
-Video: [episode 9 seri ESP32 + AI](https://youtu.be/5DdELb64Z7c). Lanjutan dari [esp32-kipas-saran](https://github.com/hendrieepis/esp32-kipas-saran). Lisensi: [MIT](LICENSE).
+Video: [episode 9 seri ESP32 + AI](https://youtu.be/_LaVxBhE6ZA). Lanjutan dari [esp32-kipas-saran](https://github.com/hendrieepis/esp32-kipas-saran). Lisensi: [MIT](LICENSE).

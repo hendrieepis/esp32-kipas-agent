@@ -415,6 +415,8 @@ function angkanyaBenar(teks, bahan) {
 const TUGAS = `Kamu petugas yang mengurus satu kipas di kamar. Kamu cuma bisa bekerja lewat alat yang tersedia.
 - Kerjakan semua yang diminta, sesuai urutannya, dan cuma yang diminta. Pakai satu alat, baca laporannya, baru pilih langkah berikutnya.
 - Ada syaratnya? Periksa dulu dengan alat. Kalau syaratnya tidak terpenuhi, pekerjaan itu dilewati.
+- Syaratnya tidak bisa diperiksa, misalnya catatannya tidak ada? Pekerjaan itu juga dilewati. Jangan mengganti syaratnya, misalnya "semalam" dengan suhu sekarang.
+- Satu pekerjaan dilewati? Pekerjaan berikutnya tetap dikerjakan dengan alatnya. Jangan bilang sudah kalau alatnya belum kamu pakai.
 - Mengecek atau membaca buku cuma kalau diminta, atau kalau dibutuhkan untuk memeriksa syarat. Disuruh mematikan atau menyalakan tanpa syarat? Langsung kerjakan.
 - Panas atau tidak sudah ditulis di laporan. Kalau pengguna menyebut angka sendiri, bandingkan dengan angka itu.
 - Aturan yang "lebih dingin" berarti kedua angkanya turun 1 derajat dari aturan sekarang.
@@ -448,7 +450,12 @@ function kerjakan(alat, t) {
     const { galat, pesan } = kirimAI(t.percakapan, { tools: DAFTAR_ALAT, tool_choice: habis ? "none" : "auto" });
     if (galat) return tutupTugas(alat, t, "AI tidak menjawab, jadi aku berhenti di sini.");
     const pilihan = pesan.tool_calls && pesan.tool_calls[0];  // satu per satu, supaya laporannya sempat dibaca
-    if (!pilihan || habis) return tutupTugas(alat, t, ceritaBenar(pesan.content, t.bahan) || (habis ? "Langkahnya sudah " + LANGKAH_TERBANYAK + ", jadi aku berhenti di sini." : "Tugasnya selesai."));
+    if (!pilihan && !habis && !t.ditegur && bohong(pesan.content, t)) {
+      t.ditegur = true;  // cukup sekali
+      t.percakapan.push({ role: "assistant", content: pesan.content }, { role: "user", content: "PEMERIKSA: " + bohong(pesan.content, t) + " Alatnya belum kamu pakai. Diminta pengguna? Kerjakan sekarang. Tidak? Ceritakan apa adanya." });
+      continue;
+    }
+    if (!pilihan || habis) return tutupTugas(alat, t, ceritaBenar(pesan.content, t) || (habis ? "Langkahnya sudah " + LANGKAH_TERBANYAK + ", jadi aku berhenti di sini." : "Tugasnya selesai."));
     t.hitung++;
     t.percakapan.push({ role: "assistant", content: pesan.content || "", tool_calls: [pilihan] });
     const hasil = pakaiAlat(pilihan.function, t);
@@ -476,7 +483,7 @@ function pakaiAlat({ name, arguments: tulisan }, t) {
     if (!rahasia("BUKU")) return salah("Buku catatannya belum dibuat.");
     if (!rentangWajar(x)) return salah("Waktunya tidak dikenal.");
     const f = fakta(bacaBuku(), x);
-    if (!f) return { nama: "Membaca buku", laporan: "Tidak ada catatan untuk waktu itu." };
+    if (!f) return { nama: "Membaca buku", laporan: "Tidak ada catatan untuk waktu itu, jadi tidak diketahui panas atau tidak. Suhu sekarang bukan gantinya." };
     return { nama: "Membaca buku, " + f.nama, laporan: f.pendek + "\n" + nilaiPanas(f.rata, "Rata-ratanya") };
   }
   if (name === "usulkan_suhu") {
@@ -525,9 +532,21 @@ function lanjutkan(alat, laporan) {
   return kerjakan(alat, t);
 }
 
-function ceritaBenar(teks, bahan) {
+function ceritaBenar(teks, t) {
   const rapi = String(teks || "").trim();
-  return angkanyaBenar(rapi, bahan) ? rapi : "";
+  return angkanyaBenar(rapi, t.bahan) && !bohong(rapi, t) ? rapi : "";
+}
+
+// AI pernah bilang "sudah aku usulkan" padahal alatnya tidak dipakai. Jadi ceritanya dicocokkan dengan langkahnya.
+function bohong(teks, t) {
+  const pernah = (awal) => t.langkah.some((l) => l.startsWith(awal));
+  for (const bagian of String(teks || "").toLowerCase().split(/[.!?\n]|, |tapi/)) {
+    if (/(tidak|nggak|gak|belum|bukan|jangan)( bisa| jadi| perlu)?( aku| ku)? ?(meng)?(usul|nyala|mati)/.test(bagian)) continue;
+    if (/usul/.test(bagian) && !t.usul) return "Kamu menyebut usulan aturan.";
+    if (/(aku |ku)nyalakan/.test(bagian) && !pernah("Menyalakan")) return "Kamu menyebut kipasnya dinyalakan.";
+    if (/(aku |ku)matikan/.test(bagian) && !pernah("Mematikan")) return "Kamu menyebut kipasnya dimatikan.";
+  }
+  return "";
 }
 
 // Ceritanya dari AI, daftar langkahnya dari program. Jadi kelihatan apa yang sungguh dikerjakan.

@@ -417,8 +417,8 @@ const TUGAS = `Kamu petugas yang mengurus satu kipas di kamar. Kamu cuma bisa be
 - Ada syaratnya? Periksa dulu dengan alat. Kalau syaratnya tidak terpenuhi, pekerjaan itu dilewati.
 - Syaratnya tidak bisa diperiksa, misalnya catatannya tidak ada? Pekerjaan itu juga dilewati. Jangan mengganti syaratnya, misalnya "semalam" dengan suhu sekarang.
 - Satu pekerjaan dilewati? Pekerjaan berikutnya tetap dikerjakan dengan alatnya. Jangan bilang sudah kalau alatnya belum kamu pakai.
-- Mengecek atau membaca buku cuma kalau diminta, atau kalau dibutuhkan untuk memeriksa syarat. Disuruh mematikan atau menyalakan tanpa syarat? Langsung kerjakan.
-- Panas atau tidak sudah ditulis di laporan. Kalau pengguna menyebut angka sendiri, bandingkan dengan angka itu.
+- Mengecek atau membaca buku cuma kalau diminta, atau kalau dibutuhkan untuk memeriksa syarat. Disuruh mematikan atau menyalakan tanpa syarat? Langsung kerjakan, jangan membuat syarat sendiri.
+- Ditanya panas atau tidak? Jawabannya sudah ditulis di laporan. Kalau pengguna menyebut angka sendiri, bandingkan dengan angka itu.
 - Aturan yang "lebih dingin" berarti kedua angkanya turun 1 derajat dari aturan sekarang.
 - Usulan aturan belum berlaku. Pengguna ditanya setelah kamu selesai, jadi jangan bilang sudah dipakai atau sudah diubah.
 - Tidak ada alatnya, misalnya menunggu, mengingatkan, atau mengirim pesan ke orang lain? Jangan diganti dengan alat lain. Bilang terus terang bahwa itu belum bisa.
@@ -439,7 +439,7 @@ const DAFTAR_ALAT = [              // cuma ini yang bisa dipakai AI
 function mulaiTugas(alat, kalimat, aturan) {
   const kini = !aturan ? "memakai jadwal, bukan aturan suhu" : aturan.length ? "nyala " + aturan[0] + "°C, mati " + aturan[1] + "°C" : "belum ada";
   const isi = "Sekarang " + kapan(Date.now()) + ". Aturan yang dipakai sekarang: " + kini + ".\nPERMINTAAN: " + kalimat;
-  return kerjakan(alat, { percakapan: [{ role: "system", content: TUGAS }, { role: "user", content: isi }], bahan: isi, langkah: [], hitung: 0, usul: null });
+  return kerjakan(alat, { percakapan: [{ role: "system", content: TUGAS }, { role: "user", content: isi }], bahan: isi, langkah: [], hitung: 0, usul: null, soalPanas: /panas|gerah|sumuk|adem|dingin|sejuk/i.test(kalimat) });
 }
 
 // Berputar terus: AI memilih alat, alatnya dipakai, laporannya dibaca AI lagi.
@@ -484,7 +484,7 @@ function pakaiAlat({ name, arguments: tulisan }, t) {
     if (!rentangWajar(x)) return salah("Waktunya tidak dikenal.");
     const f = fakta(bacaBuku(), x);
     if (!f) return { nama: "Membaca buku", laporan: "Tidak ada catatan untuk waktu itu, jadi tidak diketahui panas atau tidak. Suhu sekarang bukan gantinya." };
-    return { nama: "Membaca buku, " + f.nama, laporan: f.pendek + "\n" + nilaiPanas(f.rata, "Rata-ratanya") };
+    return { nama: "Membaca buku, " + f.nama, laporan: f.pendek + nilaiPanas(t, f.rata, "Rata-ratanya") };
   }
   if (name === "usulkan_suhu") {
     const { nyala, mati } = x;
@@ -503,8 +503,9 @@ function pakaiAlat({ name, arguments: tulisan }, t) {
 }
 
 // Panas atau tidak diputuskan program, supaya jawabannya selalu sama.
-function nilaiPanas(suhu, apa) {
-  return apa + (suhu >= PANAS ? " termasuk panas" : " tidak termasuk panas") + ", batasnya " + PANAS + "°C.";
+// Tidak ditanyakan? Tidak ditulis. Dulu selalu ditulis, dan AI pernah menjadikannya syarat sendiri.
+function nilaiPanas(t, suhu, apa) {
+  return !t.soalPanas ? "" : "\n" + apa + (suhu >= PANAS ? " termasuk panas" : " tidak termasuk panas") + ", batasnya " + PANAS + "°C.";
 }
 
 function terimaLaporan(t, nama, laporan) {
@@ -528,7 +529,7 @@ function lanjutkan(alat, laporan) {
   }
   laporan = laporan.slice(0, 600);
   const suhu = t.menunggu === "Mengecek kamar" && laporan.match(/Suhu (\d+(?:,\d+)?)°C/);
-  terimaLaporan(t, t.menunggu, laporan + (suhu ? "\n" + nilaiPanas(Number(suhu[1].replace(",", ".")), "Suhunya") : ""));
+  terimaLaporan(t, t.menunggu, laporan + (suhu ? nilaiPanas(t, Number(suhu[1].replace(",", ".")), "Suhunya") : ""));
   return kerjakan(alat, t);
 }
 

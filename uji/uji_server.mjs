@@ -197,7 +197,8 @@ cek("diminta, tapi sudah pas", [minta2({ aturan: [30, 26] }, "x"), kata()[0].sta
 kini("2026-12-31 07:30"); delete g.sifat["PAKAI_kamar-adit"]; isiBuku(24, (j) => [j > 12 ? 30 : 28, 0, 0, 0]);
 // Tiap isi naskah: nama alat dan isinya, atau kalimat penutup. Yang pertama dijawab "tugas".
 const naskah = (...isi) => { const n = [{ content: '{"kipas":"tugas"}' }, ...isi.map((x) => typeof x === "string" ? { content: x } : { content: "", tool_calls: x.map(([name, a], i) => ({ id: "c" + i, type: "function", function: { name, arguments: typeof a === "string" ? a : JSON.stringify(a || {}) } })) })]; ai = 0; terkirim = []; naskahAI = n; };
-const mulai = (...isi) => { naskah(...isi); pesan("tugas"); return minta({ aturan: A }); }, lapor = (l, x = {}) => minta({ aturan: A, laporan: l, ...x });
+const mulai = (...isi) => { naskah(...isi); pesan(soal); return minta({ aturan: A }); }, lapor = (l, x = {}) => minta({ aturan: A, laporan: l, ...x });
+var soal = "kalau panas nyalain";
 const LANGKAH = (n) => n.map((x) => ({ ...x, tugas: true })), [CEK, NYALA60, MATI] = LANGKAH([{ kipas: "cek" }, NYALA, { kipas: "mati" }]);
 const SEMALAM = { dari: [-1, "18:00"], sampai: [0, "06:00"] }, PANAS31 = "Kipas mati.\nSuhu 31°C, lembap 60%.", isiAlat = () => naskahAI.kiriman.at(-1).messages.at(-1).content;
 cek("langkah pertama ke alat", mulai([["cek_kamar"]], [["nyalakan_kipas", { menit: 60 }]], "Suhunya 31°C, jadi kipasnya kunyalakan."), CEK);
@@ -207,6 +208,7 @@ cek("AI membaca laporannya, panasnya dinilai program", isiAlat(), PANAS31 + "\nS
 cek("selesai", lapor("Kipas nyala, sisa 60 menit.\nSuhu 31°C, lembap 60%."), KOSONG);
 cek("cerita AI dan daftar dari program", kata(), ["Suhunya 31°C, jadi kipasnya kunyalakan.\n\nYang kukerjakan:\n1. Mengecek kamar\n2. Menyalakan kipas 1 jam"]);
 cek("tugasnya dilupakan, empat kali memakai AI", [g.singgah, ai, g.sifat["PAKAI_kamar-adit"]], [{}, 4, "2026-12-31 4"]);
+soal = "nyalain, terus kirim pesan"; mulai([["cek_kamar"]], "x"); lapor(PANAS31); cek("tidak menyebut panas, tidak dinilai", isiAlat(), PANAS31); soal = "kalau panas nyalain"; ai = 4;
 cek("laporan nyasar diabaikan", [lapor("x"), ai], [KOSONG, 4]);
 cek("buku dibaca server, usulan ditanyakan di akhir", mulai([["baca_buku", SEMALAM]], [["usulkan_suhu", { nyala: 29, mati: 27 }]], "Semalam rata-ratanya 30°C, jadi kuusulkan aturan yang lebih dingin."), suhu(29, 27));
 cek("  ceritanya dulu", kata(), ["Semalam rata-ratanya 30°C, jadi kuusulkan aturan yang lebih dingin.\n\nYang kukerjakan:\n1. Membaca buku, Rabu jam 18.00 sampai Kamis jam 06.00\n2. Menyiapkan usulan aturan suhu"]);

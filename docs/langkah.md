@@ -2,7 +2,7 @@
 
 Kerjakan berurutan. Tiap langkah ada tanda berhasilnya, jadi kalau macet, kalian tahu macetnya di mana.
 
-Alat episode 8 sudah jalan? Langsung ke [jalan pintas](#jalan-pintas-dari-episode-8).
+Alat episode 9 sudah jalan? Langsung ke [jalan pintas](#jalan-pintas-dari-episode-9).
 
 | Langkah | Hasilnya |
 |---|---|
@@ -294,14 +294,14 @@ Belum ada catatannya? Pekerjaan itu **dilewati**, bukan diganti dengan suhu seka
 
 **Berhasil kalau** kipasnya mati, dan soal pesan dia terus terang bilang belum bisa.
 
-## Jalan pintas dari episode 8
+## Jalan pintas dari episode 9
 
 Kabel, sensor, dan bukunya tidak berubah. `buatBuku` tidak perlu dijalankan lagi, dan tidak ada izin baru.
 
 **Alatnya:**
 
 1. Kerjakan [langkah 1](#1-ambil-programnya).
-2. Salin `include/secrets.h` dari folder episode 8 ke folder `include` yang baru. Isinya sama persis.
+2. Salin `include/secrets.h` dari folder episode 9 ke folder `include` yang baru. Isinya sama persis.
 3. `ZONA` kalian bukan `WIB-7`? Ganti lagi di `src/main.cpp`.
 4. **Upload**. Aturan suhu yang lama tetap tersimpan.
 
@@ -314,7 +314,7 @@ Kabel, sensor, dan bukunya tidak berubah. `buatBuku` tidak perlu dijalankan lagi
 
 **Dua-duanya harus baru.** Server baru dengan program alat yang lama membuat tugasnya terputus di tengah jalan, karena alat lama tidak mengirim laporan.
 
-Dari episode 7? Caranya sama, ditambah satu: jalankan `buatBuku` sekali lagi sebelum menerbitkan. Bukunya tetap, cuma ditambah satu kolom. Dari episode 6? `buatBuku` juga akan [meminta izin](#izin-google-sheets) dan membuat buku baru.
+Dari episode 8? Caranya sama, ditambah satu: jalankan `buatBuku` sekali lagi sebelum menerbitkan. Bukunya tetap, cuma ditambah satu kolom. Dari episode 7? `buatBuku` juga akan [meminta izin](#izin-google-sheets) dan membuat buku baru.
 
 ### Terbitkan New version
 

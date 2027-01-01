@@ -32,7 +32,7 @@ Perintah dari tugas lewat `periksa()` yang sama dengan perintah biasa. Relaynya 
 
 ## 4. Aturan baru tetap ditanyakan
 
-Usulan dari tugas datang ke alat dalam bentuk `suhu` atau `jadwal`, tanpa tanda `tugas`. Jadi dia masuk ke `draf` dan menunggu "ya", sama seperti di [episode 8](https://hendrieepis.github.io/esp32-kipas-saran/kode-alat/#3-disimpan-dulu-belum-dipakai).
+Usulan dari tugas datang ke alat dalam bentuk `suhu` atau `jadwal`, tanpa tanda `tugas`. Jadi dia masuk ke `draf` dan menunggu "ya", sama seperti di [episode 9](https://hendrieepis.github.io/esp32-kipas-saran/kode-alat/#3-disimpan-dulu-belum-dipakai).
 
 **Pelajarannya:** menambah kepintaran di server tidak harus mengubah banyak di alat. Yang memegang relay sebaiknya tetap sederhana.
 

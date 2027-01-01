@@ -2,7 +2,7 @@
 
 ![Pak RT menyuruh, peronda mengerjakan lalu melapor](gambar/ronda.png)
 
-Sampai [episode 8](https://hendrieepis.github.io/esp32-kipas-saran/), satu pesan cuma jadi satu tindakan. Di sini satu pesan boleh berisi beberapa pekerjaan, bahkan yang ada syaratnya:
+Sampai [episode 9](https://hendrieepis.github.io/esp32-kipas-saran/), satu pesan cuma jadi satu tindakan. Di sini satu pesan boleh berisi beberapa pekerjaan, bahkan yang ada syaratnya:
 
 > **Kalian:** cek semalam panas nggak, kalau panas nyalain sejam, terus bikin aturan yang lebih dingin
 >

@@ -12,7 +12,7 @@ Satu kalimat, tiga pekerjaan. AI memilih **satu langkah**, ESP32 atau server men
 
 ## Cara singkat
 
-1. **Sudah punya [episode 8](https://github.com/hendrieepis/esp32-kipas-saran)?** Kabel dan bukunya tetap. Salin `include/secrets.h` yang lama, upload program ini, ganti isi `Code.gs` dengan `server/Kode.gs`, lalu terbitkan **New version**. [Rinciannya](https://hendrieepis.github.io/esp32-kipas-agent/langkah/#jalan-pintas-dari-episode-8).
+1. **Sudah punya [episode 9](https://github.com/hendrieepis/esp32-kipas-saran)?** Kabel dan bukunya tetap. Salin `include/secrets.h` yang lama, upload program ini, ganti isi `Code.gs` dengan `server/Kode.gs`, lalu terbitkan **New version**. [Rinciannya](https://hendrieepis.github.io/esp32-kipas-agent/langkah/#jalan-pintas-dari-episode-9).
 2. **Baru mulai di sini?** Ikuti [langkah demi langkah](https://hendrieepis.github.io/esp32-kipas-agent/langkah/).
 
 AI bisa keliru. Lihat daftar "Yang kukerjakan" di akhir pesannya: itu ditulis program, bukan AI.
@@ -27,4 +27,4 @@ DEEPSEEK_API_KEY=... node uji/uji_kalimat.mjs        # tiap kalimat 5 kali
 DEEPSEEK_API_KEY=... node uji/uji_tugas.mjs          # tugas bertahap, kamar dan buku tiruan
 ```
 
-Video: [episode 9 seri ESP32 + AI](https://youtu.be/_LaVxBhE6ZA). Lanjutan dari [esp32-kipas-saran](https://github.com/hendrieepis/esp32-kipas-saran). Lisensi: [MIT](LICENSE).
+Video: [episode 10 seri ESP32 + AI](https://youtu.be/r28LMGd5WZ8). Lanjutan dari [esp32-kipas-saran](https://github.com/hendrieepis/esp32-kipas-saran). Lisensi: [MIT](LICENSE).

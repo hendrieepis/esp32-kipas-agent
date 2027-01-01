@@ -17,7 +17,7 @@ Buka **Monitor** di PlatformIO dulu. Hampir semua jawabannya ada di sana.
 | Pesan baru lama dijawab | tugas sebelumnya belum selesai. Pesan baru dibaca setelahnya |
 | "sejam lagi cek" tidak bisa | memang belum bisa menunggu |
 
-Masalah saran? Lihat [episode 8](https://hendrieepis.github.io/esp32-kipas-saran/masalah/#sarannya).
+Masalah saran? Lihat [episode 9](https://hendrieepis.github.io/esp32-kipas-saran/masalah/#sarannya).
 
 ## Bukunya
 
@@ -36,7 +36,7 @@ Masalah saran? Lihat [episode 8](https://hendrieepis.github.io/esp32-kipas-saran
 
 **Jangan mengubah urutan kolom atau menambah lembar di depan.** Server menulis ke lembar pertama, enam kolom pertama.
 
-Masalah cerita semalam? Lihat [episode 7](https://hendrieepis.github.io/esp32-buku-catatan/masalah/#ceritanya).
+Masalah cerita semalam? Lihat [episode 8](https://hendrieepis.github.io/esp32-buku-catatan/masalah/#ceritanya).
 
 ## Sensornya
 
@@ -56,4 +56,4 @@ Masalah cerita semalam? Lihat [episode 7](https://hendrieepis.github.io/esp32-bu
 | `{"galat":"pemilik"}` | `ID_PEMILIK` belum diisi |
 | `{"galat":"server"}` | biasanya `TOKEN_BOT` salah, atau dua alat memakai satu bot |
 
-Masalah aturan suhu? Lihat [episode 6](https://hendrieepis.github.io/esp32-kipas-suhu/masalah/). Voice note? [Episode 5](https://hendrieepis.github.io/esp32-voice-note/masalah/). Jadwal? [Episode 4](https://hendrieepis.github.io/esp32-jadwal-kalimat/masalah/). Kabel USB atau upload? [Episode 1](https://hendrieepis.github.io/esp32-remote-kalimat/masalah/).
+Masalah aturan suhu? Lihat [episode 7](https://hendrieepis.github.io/esp32-kipas-suhu/masalah/). Voice note? [Episode 6](https://hendrieepis.github.io/esp32-voice-note/masalah/). Jadwal? [Episode 5](https://hendrieepis.github.io/esp32-jadwal-kalimat/masalah/). Kabel USB atau upload? [Episode 1](https://hendrieepis.github.io/esp32-remote-kalimat/masalah/).

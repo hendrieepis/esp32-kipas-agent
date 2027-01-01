@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-kipas-agent/catatan/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Catatan - Kipas Jadi AI Agent</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Catatan";
+        var mkdocs_page_input_path = "catatan.md";
+        var mkdocs_page_url = "/esp32-kipas-agent/catatan/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Kipas Jadi AI Agent
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa perlu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../langkah/">Langkah demi langkah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cara-kerja/">Cara kerjanya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-server/">Bedah kode server</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-alat/">Bedah kode alat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kabel/">Tes kabel jumper</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Catatan</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#yang-masih-harus-dijaga">Yang masih harus dijaga</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sudah-dicoba">Sudah dicoba?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#rujukan">Rujukan</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Kipas Jadi AI Agent</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Catatan</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="catatan">Catatan</h1>
+<h2 id="yang-masih-harus-dijaga">Yang masih harus dijaga</h2>
+<ul>
+<li><strong>AI tetap bisa keliru</strong> memilih langkah. Pagarnya membatasi akibatnya, bukan membuatnya selalu benar.</li>
+<li><strong>Pemeriksa ceritanya tidak sempurna.</strong> Lihat daftar "Yang kukerjakan".</li>
+<li><strong>Belum bisa menunggu.</strong> "Sejam lagi cek" belum bisa.</li>
+<li><strong>Satu tugas dalam satu waktu.</strong> Pesan baru dibaca setelah tugasnya selesai.</li>
+<li><strong>Lebih banyak memakai token</strong> daripada kalimat biasa.</li>
+<li><strong>DHT11 bisa meleset sekitar 2 derajat.</strong> Syarat yang selisihnya tipis bisa meleset juga.</li>
+<li><strong>Menyalakan dan mematikan kipas tidak ditanyakan dulu.</strong> Karena itu, jangan mengganti kipasnya dengan kompor atau pemanas.</li>
+<li><strong>Proyek Apps Script dan bukunya jangan dibagikan.</strong> Yang bisa mengedit proyeknya bisa membaca kunci dan tokennya.</li>
+</ul>
+<h2 id="sudah-dicoba">Sudah dicoba?</h2>
+<table>
+<thead>
+<tr>
+<th>Yang dicoba</th>
+<th>Hasilnya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tiga tugas di alat, server Google, dan Telegram asli</td>
+<td>selesai semua, aturan barunya dipakai setelah "ya"</td>
+</tr>
+<tr>
+<td>"Kalau semalam panas" tanpa catatan, di alat asli setelah diperbaiki</td>
+<td>kipas tidak dinyalakan, pekerjaan berikutnya tetap dikerjakan</td>
+</tr>
+<tr>
+<td>Syarat terpenuhi, syarat tidak terpenuhi, dan sensor tidak terbaca</td>
+<td>berhasil di papan, dengan suhu, server, dan Telegram tiruan</td>
+</tr>
+<tr>
+<td>Laporan yang sengaja dibuang</td>
+<td>berhasil di papan, tugasnya dihentikan dan tidak diulang</td>
+</tr>
+<tr>
+<td>16 tugas ke AI asli dengan kamar dan buku tiruan, masing-masing 10 kali</td>
+<td>benar semua di pengujian terakhir, 5 dari 160 perlu ditegur. AI tetap bisa salah</td>
+</tr>
+<tr>
+<td>83 kalimat ke AI asli, masing-masing 5 kali</td>
+<td>benar semua di pengujian terakhir</td>
+</tr>
+<tr>
+<td>"Kalau semalam panas" dengan catatan asli yang memang panas</td>
+<td>belum dicatat</td>
+</tr>
+<tr>
+<td>Lama satu tugas di server Google asli</td>
+<td>belum diukur</td>
+</tr>
+<tr>
+<td>Tantangan 2 dan 3</td>
+<td>diuji di laptop ke AI asli, belum di server Google asli</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rujukan">Rujukan</h2>
+<ul>
+<li><a href="https://api-docs.deepseek.com/guides/tool_calls">Tool calls di DeepSeek</a></li>
+<li><a href="https://developers.google.com/apps-script/reference/cache/cache-service">CacheService di Apps Script</a></li>
+<li><a href="https://github.com/hendrieepis/RelayAman">RelayAman</a></li>
+<li><a href="https://api-docs.deepseek.com/">Dokumentasi DeepSeek</a></li>
+</ul>
+<p>Videonya: <a href="https://youtu.be/r28LMGd5WZ8">episode 10 seri ESP32 + AI</a>. Ini lanjutan dari <a href="https://hendrieepis.github.io/esp32-kipas-saran/">episode 9, kipas yang memberi saran</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../masalah/" class="btn btn-neutral float-left" title="Kalau ada masalah"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-kipas-agent" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../masalah/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

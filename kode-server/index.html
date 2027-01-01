@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-kipas-agent/kode-server/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Bedah kode server - Kipas Jadi AI Agent</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Bedah kode server";
+        var mkdocs_page_input_path = "kode-server.md";
+        var mkdocs_page_url = "/esp32-kipas-agent/kode-server/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Kipas Jadi AI Agent
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa perlu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../langkah/">Langkah demi langkah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cara-kerja/">Cara kerjanya</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Bedah kode server</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-mengenali-tugas">1. Mengenali tugas</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-memperkenalkan-alat-ke-ai">2. Memperkenalkan alat ke AI</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-intinya-berputar">3. Intinya: berputar</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-remnya">4. Remnya</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-permintaan-ai-diperiksa">5. Permintaan AI diperiksa</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-menunggu-esp32">6. Menunggu ESP32</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-mencocokkan-cerita-dengan-langkahnya">7. Mencocokkan cerita dengan langkahnya</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#8-penutupnya-ditulis-program">8. Penutupnya ditulis program</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#mengubah-server">Mengubah server</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-alat/">Bedah kode alat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kabel/">Tes kabel jumper</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Kipas Jadi AI Agent</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Bedah kode server</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="bedah-kode-server">Bedah kode server</h1>
+<p>Semuanya ada di <code>server/Kode.gs</code>. Halaman ini membahas yang <strong>baru</strong>: mode tugas. Saran sudah dibedah di <a href="https://hendrieepis.github.io/esp32-kipas-saran/kode-server/">episode 9</a>, buku catatan di <a href="https://hendrieepis.github.io/esp32-buku-catatan/kode-server/">episode 8</a>.</p>
+<h2 id="1-mengenali-tugas">1. Mengenali tugas</h2>
+<p>Di <code>ATURAN</code>, ada satu jawaban baru yang boleh dipilih AI:</p>
+<pre><code>{&quot;kipas&quot;:&quot;tugas&quot;} kalau satu pesan berisi beberapa pekerjaan, atau pekerjaan sekarang yang syaratnya harus diperiksa dulu.
+</code></pre>
+<p>Panggilan pertama ini cuma memilah. "Gerah" tetap jadi <code>nyala</code>, dan selesai di situ. Mode tugas cuma dipakai kalau perlu, supaya token tidak terbuang.</p>
+<h2 id="2-memperkenalkan-alat-ke-ai">2. Memperkenalkan alat ke AI</h2>
+<pre><code class="language-js">  alatAI(&quot;nyalakan_kipas&quot;, &quot;Menyalakan kipas sekarang juga.&quot;, { menit: { type: &quot;integer&quot;, description: &quot;1 sampai 480. 60 kalau tidak disebut&quot; } }),
+</code></pre>
+<p>Ada tiga bagian: <strong>nama</strong>, <strong>gunanya</strong>, dan <strong>isian yang dibutuhkan</strong>. AI tidak menjalankan apa-apa. Dia cuma menjawab "aku mau memakai <code>nyalakan_kipas</code>, menitnya 60". Cara ini namanya <em>function calling</em>.</p>
+<h2 id="3-intinya-berputar">3. Intinya: berputar</h2>
+<p>Potongan dari <code>kerjakan</code>, dipendekkan di bagian <code>...</code>:</p>
+<pre><code class="language-js">  for (;;) {
+    if (!ambilJatah(alat)) return tutupTugas(alat, t, &quot;Jatah hari ini habis, jadi aku berhenti di sini.&quot;);
+    const habis = t.hitung &gt;= LANGKAH_TERBANYAK;  // tinggal boleh bercerita
+    const { galat, pesan } = kirimAI(t.percakapan, { tools: DAFTAR_ALAT, tool_choice: habis ? &quot;none&quot; : &quot;auto&quot; });
+    ...
+    const hasil = pakaiAlat(pilihan.function, t);
+    ...
+    terimaLaporan(t, hasil.nama, hasil.laporan);
+  }
+</code></pre>
+<ul>
+<li><code>for (;;)</code> artinya berputar terus, sampai ada <code>return</code>.</li>
+<li><code>t.percakapan</code> ingatan tugasnya: permintaan kalian, langkah yang dipilih, dan laporannya. AI sendiri tidak ingat apa-apa, jadi semuanya dikirim lagi tiap putaran.</li>
+<li><code>terimaLaporan</code> menambahkan laporan ke ingatan itu, lalu putarannya dimulai lagi.</li>
+</ul>
+<p>Kalau AI memilih dua alat sekaligus, yang dipakai cuma yang pertama. Jadi laporannya sempat dibaca dulu.</p>
+<h2 id="4-remnya">4. Remnya</h2>
+<pre><code class="language-js">const LANGKAH_TERBANYAK = 6;       // langkah AI per tugas, lalu harus berhenti
+</code></pre>
+<p>Setelah enam langkah, <code>tool_choice</code> diisi <code>"none"</code>: AI tidak boleh memakai alat lagi, cuma boleh bercerita. Tanpa rem, AI yang bingung bisa berputar terus dan saldo kalian ikut habis.</p>
+<p>Rem kedua <code>ambilJatah</code>: tiap putaran mengurangi jatah harian.</p>
+<h2 id="5-permintaan-ai-diperiksa">5. Permintaan AI diperiksa</h2>
+<p>Potongan dari <code>pakaiAlat</code>:</p>
+<pre><code class="language-js">    if (!Number.isInteger(x.menit) || x.menit &lt; 1 || x.menit &gt; 480) return salah(&quot;Menitnya harus 1 sampai 480.&quot;);
+</code></pre>
+<p>Permintaannya salah? Tidak dijalankan, dan AI membaca sebabnya sebagai laporan. Biasanya dia mencoba lagi dengan angka yang benar.</p>
+<p>Bacaan "panas atau tidak" juga diputuskan program, bukan AI:</p>
+<pre><code class="language-js">  return !t.soalPanas ? &quot;&quot; : &quot;\n&quot; + apa + (suhu &gt;= PANAS ? &quot; termasuk panas&quot; : &quot; tidak termasuk panas&quot;) + &quot;, batasnya &quot; + PANAS + &quot;°C.&quot;;
+</code></pre>
+<p><strong>Kenapa ada <code>soalPanas</code>?</strong> Dulu penilaian ini selalu ditulis. Akibatnya, disuruh "nyalain sejam" tanpa syarat, AI pernah tidak menyalakannya karena membaca "tidak termasuk panas". Sekarang cuma ditulis kalau kalimat kalian memang menyinggung panas atau dingin.</p>
+<h2 id="6-menunggu-esp32">6. Menunggu ESP32</h2>
+<p>Server di Google tidak bisa menyentuh kipas. Jadi tugasnya disimpan dulu:</p>
+<pre><code class="language-js">    if (hasil.kipas) {  // yang ini dikerjakan ESP32. Tugasnya disimpan dulu sampai laporannya datang
+      t.menunggu = hasil.nama;
+      simpanTugas(alat, t);
+      return { kipas: hasil.kipas, ...(hasil.menit &amp;&amp; { menit: hasil.menit }), tugas: true };
+    }
+</code></pre>
+<p><code>tugas: true</code> artinya "tolong lapor lagi". Waktu alat menghubungi server berikutnya, <code>lanjutkan</code> membuka simpanan itu dan meneruskan putarannya. Simpanannya hilang sendiri setelah 10 menit.</p>
+<p>Laporannya tidak ada? Tugasnya ditutup, tidak diulang:</p>
+<pre><code class="language-js">  if (typeof laporan !== &quot;string&quot; || !laporan) {
+    t.langkah.push(t.menunggu + &quot; (laporannya tidak sampai)&quot;);
+    t.usul = null;
+    return tutupTugas(alat, t, &quot;Tugasnya terputus di tengah jalan, jadi tidak kulanjutkan.&quot;);
+  }
+</code></pre>
+<h2 id="7-mencocokkan-cerita-dengan-langkahnya">7. Mencocokkan cerita dengan langkahnya</h2>
+<p>Potongan dari <code>bohong</code>:</p>
+<pre><code class="language-js">    if (/usul/.test(bagian) &amp;&amp; !t.usul) return &quot;Kamu menyebut usulan aturan.&quot;;
+    if (/(aku |ku)nyalakan/.test(bagian) &amp;&amp; !pernah(&quot;Menyalakan&quot;)) return &quot;Kamu menyebut kipasnya dinyalakan.&quot;;
+</code></pre>
+<ul>
+<li><code>/usul/.test(bagian)</code> bertanya: ada kata "usul" di potongan kalimat ini?</li>
+<li><code>&amp;&amp; !t.usul</code> dan ternyata tidak ada usulan yang dicatat?</li>
+<li>Berarti ceritanya tidak cocok.</li>
+</ul>
+<p>Kalimat yang berisi "belum aku usulkan" atau "tidak aku nyalakan" dilewati lebih dulu, karena itu bukan pengakuan.</p>
+<h2 id="8-penutupnya-ditulis-program">8. Penutupnya ditulis program</h2>
+<pre><code class="language-js">  const daftar = t.langkah.length ? t.langkah.map((l, i) =&gt; i + 1 + &quot;. &quot; + l).join(&quot;\n&quot;) : &quot;Tidak ada.&quot;;
+  kirimBalasan(cerita.slice(0, 600) + &quot;\n\nYang kukerjakan:\n&quot; + daftar);
+</code></pre>
+<p><code>cerita</code> dari AI, <code>daftar</code> dari program. Kalau dua-duanya berbeda, percayai daftarnya.</p>
+<p>Baris terakhirnya mengirim usulan ke alat, lewat jalan yang sama dengan waktu kalian membuat aturan sendiri:</p>
+<pre><code class="language-js">  return t.usul || { kosong: true };  // aturan baru tetap ditanyakan alat: &quot;ya atau tidak&quot;
+</code></pre>
+<h2 id="mengubah-server">Mengubah server</h2>
+<p>Setelah mengubah <code>Kode.gs</code>: <strong>Deploy</strong>, <strong>Manage deployments</strong>, ikon pensil, <strong>New version</strong>, lalu <strong>Deploy</strong>.</p>
+<p>Sebelum itu, uji dulu di laptop. Perlu Node.js, tapi tidak perlu internet atau kunci:</p>
+<pre><code class="language-bash">node uji/uji_server.mjs
+</code></pre>
+<p>Mengubah kalimat di <code>TUGAS</code>? Uji juga ke AI yang asli. Ini memakai saldo:</p>
+<pre><code class="language-bash">DEEPSEEK_API_KEY=... node uji/uji_tugas.mjs
+</code></pre>
+<p>Satu kata saja bisa mengubah kelakuan AI di kalimat lain. Jadi ulangi semuanya, bukan cuma yang kalian perbaiki.</p>
+<p><a class="tombol" href="../kode-alat/">Lanjut ke kode alatnya</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../cara-kerja/" class="btn btn-neutral float-left" title="Cara kerjanya"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../kode-alat/" class="btn btn-neutral float-right" title="Bedah kode alat">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-kipas-agent" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../cara-kerja/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../kode-alat/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

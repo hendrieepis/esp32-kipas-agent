@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-kipas-agent/tantangan/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Tantangan - Kipas Jadi AI Agent</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Tantangan";
+        var mkdocs_page_input_path = "tantangan.md";
+        var mkdocs_page_url = "/esp32-kipas-agent/tantangan/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Kipas Jadi AI Agent
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa perlu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../langkah/">Langkah demi langkah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cara-kerja/">Cara kerjanya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-server/">Bedah kode server</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-alat/">Bedah kode alat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kabel/">Tes kabel jumper</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Tantangan</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-panas-menurut-kalian">1. Panas menurut kalian</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-pagar-yang-lebih-ketat">2. Pagar yang lebih ketat</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-beri-alat-ketujuh">3. Beri alat ketujuh</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Kipas Jadi AI Agent</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Tantangan</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="tantangan">Tantangan</h1>
+<p>Dari yang paling mudah. Semuanya di <code>server/Kode.gs</code>, jadi jangan lupa <a href="../langkah/#terbitkan-new-version">New version</a>.</p>
+<h2 id="1-panas-menurut-kalian">1. Panas menurut kalian</h2>
+<p>"Kalau panas" sekarang berarti 29°C atau lebih. Buat jadi 28.</p>
+<details>
+<summary>Lihat jawabannya</summary>
+<pre><code class="language-js">const PANAS = 28;
+</code></pre>
+<p>Ini cuma dipakai kalau kalian bilang "panas" tanpa angka. "Kalau di atas 31 derajat" tetap memakai 31.</p>
+</details>
+<h2 id="2-pagar-yang-lebih-ketat">2. Pagar yang lebih ketat</h2>
+<p>AI boleh menyalakan kipas sampai 480 menit. Batasi jadi 120 menit di mode tugas.</p>
+<details>
+<summary>Lihat jawabannya</summary>
+<p>Di <code>pakaiAlat</code>, bagian <code>nyalakan_kipas</code>:</p>
+<pre><code class="language-js">    if (!Number.isInteger(x.menit) || x.menit &lt; 1 || x.menit &gt; 120) return salah(&quot;Menitnya harus 1 sampai 120.&quot;);
+</code></pre>
+<p>Lalu suruh "nyalain tiga jam, terus bikin aturan nyala di 30 mati di 28". Waktu kami uji 5 kali, AI meminta 180, ditolak, lalu meminta 120, dan menceritakan sebabnya.</p>
+<p>Perintah biasa seperti "nyalain tiga jam" saja tidak lewat sini, jadi tidak ikut dibatasi.</p>
+</details>
+<h2 id="3-beri-alat-ketujuh">3. Beri alat ketujuh</h2>
+<p>Buat AI bisa melihat suhu di luar rumah. Jadi kalian bisa menyuruh:</p>
+<blockquote>
+<p>cek suhu di luar, kalau lebih dingin dari kamarku matiin kipasnya</p>
+</blockquote>
+<p>Petunjuk: <a href="https://open-meteo.com/">Open-Meteo</a> memberi data cuaca tanpa kunci untuk pemakaian pribadi yang tidak komersial.</p>
+<details>
+<summary>Lihat jawabannya</summary>
+<p>Perkenalkan alatnya, di dalam <code>DAFTAR_ALAT</code>:</p>
+<pre><code class="language-js">  alatAI(&quot;cek_cuaca&quot;, &quot;Melihat suhu di luar rumah sekarang. Cuma kalau itu ditanyakan atau jadi syarat.&quot;, {}),
+</code></pre>
+<p>Lalu kerjakan, di dalam <code>pakaiAlat</code>, sebelum bagian <code>matikan_kipas</code>:</p>
+<pre><code class="language-js">  if (name === &quot;cek_cuaca&quot;) {
+    try {
+      const res = UrlFetchApp.fetch(&quot;https://api.open-meteo.com/v1/forecast?latitude=-6.2&amp;longitude=106.8&amp;current=temperature_2m&quot;);
+      return { nama: &quot;Mengecek cuaca luar&quot;, laporan: &quot;Suhu di luar sekarang &quot; + koma(JSON.parse(res.getContentText()).current.temperature_2m) + &quot;°C.&quot; };
+    } catch (_) { return salah(&quot;Cuacanya tidak bisa dibaca.&quot;); }
+  }
+</code></pre>
+<p>Angka di alamatnya letak Jakarta. Ganti dengan <strong>pusat kota</strong> kalian, tidak perlu letak rumah persisnya.</p>
+</details>
+<p><strong>Yang perlu diingat:</strong> tiap alat baru berarti satu hal lagi yang bisa dilakukan AI tanpa bertanya. Alat yang cuma membaca, seperti cuaca, risikonya kecil. Alat yang mengubah sesuatu, pikirkan dulu pagarnya.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../kabel/" class="btn btn-neutral float-left" title="Tes kabel jumper"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../masalah/" class="btn btn-neutral float-right" title="Kalau ada masalah">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-kipas-agent" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../kabel/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../masalah/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
